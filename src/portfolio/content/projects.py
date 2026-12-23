@@ -431,11 +431,11 @@ PROJECTS: tuple[Project, ...] = (
     Project(
         slug='interview-coach',
         title='Interview Practice Coach',
-        kicker='Rehearse for a real job ad, then get spoken-style hints live in the interview.',
-        summary='A prep pack, a coaching chat and live hints that listen to the '
-                'interviewer’s question, grounded in my own project write-ups.',
-        problem='Generic interview prep does not know the job, and help comes too late '
-                'to use in the moment.',
+        kicker='Rehearse for a real job ad with a coach that knows my own projects.',
+        summary='A prep pack and a coaching chat for a specific job ad, grounded in my '
+                'own project write-ups.',
+        problem='Generic interview prep knows neither the job nor the projects I can '
+                'actually talk about.',
         built='Five prompt techniques, a DeepEval judge panel, a layered safety guard, '
               'and in-app settings sweeps with repeated runs and a reference run.',
         result='378 tests and strict typing; the sweeps showed the differences sat '
@@ -444,7 +444,7 @@ PROJECTS: tuple[Project, ...] = (
         visibility=Visibility.PRIVATE,
         period='2026',
         scale='189 commits · 378 tests · strict mypy',
-        tags=('LLMs', 'evaluation', 'voice'),
+        tags=('LLMs', 'evaluation'),
         stack=('Python', 'Streamlit', 'deepeval', 'SQLite', 'Docker'),
         note='The working copy is private. An older version is public under a '
              'repository name I am changing, so it is not linked here.',
