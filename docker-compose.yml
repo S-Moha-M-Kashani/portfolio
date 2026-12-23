@@ -1,0 +1,29 @@
+# Two ways to run this project.
+#
+#   docker compose up site          the built page on http://localhost:8081
+#   docker compose up dev           the dev server on http://localhost:8082
+#
+# `site` is what gets deployed: nginx and a folder of files. `dev` mounts the
+# source from the host, so editing content/projects.py and reloading the page
+# shows the change — the server rebuilds on every reload of index.html.
+services:
+  site:
+    build:
+      context: .
+      target: site
+    image: portfolio-site
+    ports:
+      - "8081:80"
+    restart: unless-stopped
+
+  dev:
+    build:
+      context: .
+      target: dev
+    image: portfolio-dev
+    ports:
+      - "8082:8000"
+    volumes:
+      - ./src:/app/src
+      - ./data:/app/data
+    profiles: ["dev"]

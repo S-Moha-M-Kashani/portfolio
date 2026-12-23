@@ -1,0 +1,12 @@
+{
+  "slug": "nosrat-isolation",
+  "project": "nosrat-coach",
+  "path": "tests/test_api_isolation.py",
+  "lines": [
+    1,
+    12
+  ],
+  "language": "python",
+  "synced": "2026-09-17",
+  "code": "\"\"\"What the HTTP surface must never hand back: somebody else's rows.\n\n`client` and `other_client` are two distinct accounts driving one running\napp against one database (`conftest.py`), which is what makes these tests\nmean anything. They are deliberately written against the *guarantee* rather\nthan against today's wiring: the routes still read the process-wide\nconversation's owner while tasks 6.7-6.12 build the per-request account, so\nwhat they pin is that a second account's stored rows never appear in the\nfirst's responses -- true now, and still the thing to check once the routers\nresolve a real account.\n\"\"\"\nimport json"
+}

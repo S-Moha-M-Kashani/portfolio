@@ -1,0 +1,37 @@
+{# One project, as it appears in a grid. The whole card is a button: it opens
+   the detail panel, which is where the evidence lives. #}
+<article class="card reveal" data-slug="{{ project.slug }}"
+         data-tags="{{ project.tags | join(',') }}" tabindex="0" role="button"
+         aria-haspopup="dialog" aria-label="Open {{ project.title }}">
+  <header class="card-head">
+    <h3>{{ project.title }}</h3>
+    {% if project.visibility.value == 'public' %}
+      <span class="pill pill-public"><svg><use href="#i-github"/></svg> public</span>
+    {% elif project.visibility.value == 'private' %}
+      <span class="pill pill-private"><svg><use href="#i-lock"/></svg> private repo</span>
+    {% else %}
+      <span class="pill pill-employer"><svg><use href="#i-lock"/></svg> employer code</span>
+    {% endif %}
+  </header>
+  <p class="kicker">{{ project.kicker }}</p>
+  {% if project.problem %}
+    <p class="card-summary"><span class="row-label">Problem</span> {{ project.problem | rich }}</p>
+  {% else %}
+    <p class="card-summary">{{ project.summary | rich }}</p>
+  {% endif %}
+  {% if project.result %}
+    <p class="card-metric"><span class="arrow">→</span> {{ project.result | rich }}</p>
+  {% elif project.metrics %}
+    <p class="card-metric"><span class="arrow">→</span> {{ project.metrics[0].outcome }}</p>
+  {% endif %}
+  <ul class="tags">
+    {% for tag in project.tags %}<li>{{ tag }}</li>{% endfor %}
+  </ul>
+  <footer class="card-foot">
+    <span class="mono">{{ project.period }}</span>
+    {% if project.excerpts %}
+      <span class="mono has-code"><svg><use href="#i-code"/></svg>
+        {{ project.excerpts | length }} excerpt{{ '' if project.excerpts | length == 1 else 's' }}</span>
+    {% endif %}
+  </footer>
+</article>

@@ -1,0 +1,12 @@
+.git
+.github
+.venv
+dist
+docker-compose*.yml
+Dockerfile
+.dockerignore
+**/__pycache__
+*.py[cod]
+.pytest_cache
+.DS_Store
+LICENSE

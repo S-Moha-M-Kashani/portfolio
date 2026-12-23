@@ -1,0 +1,12 @@
+{
+  "slug": "marketlens-guardrail",
+  "project": "market-lens",
+  "path": "market_lens/llm/guardrail.py",
+  "lines": [
+    1,
+    21
+  ],
+  "language": "python",
+  "synced": "2026-09-17",
+  "code": "\"\"\"The no-invented-numbers guardrail: a mechanical check on LLM prose.\n\nThe system prompt built in `market_lens/api/assistant.py` *asks* the model to\nuse only supplied figures. A prompt is a request, not a guarantee, so this\nmodule re-derives every numeric literal the model actually wrote and accounts\nfor each one against a whitelist built from the injected context, the user's\nown message, and any prior turns.\n\nPURE: no I/O, no `datetime.now()`, no network. Every input is a value this\nmodule is handed; every output is derived from those inputs alone.\n\n## Two failure directions, and which one matters\n\nA guardrail can fail two ways: flagging a faithful reformat (a false\npositive -- \"cries wolf\", gets ignored) or letting an invented figure through\nunflagged (a false negative -- fails silently at the exact moment it\nmatters). Fix round 1 found this module had shipped with the false-negative\ndirection almost entirely unguarded, because every earlier test happened to\nprobe the false-positive side. **A false negative is the one direction that\nmatters**: a false positive is noise, a false negative is silent failure."
+}

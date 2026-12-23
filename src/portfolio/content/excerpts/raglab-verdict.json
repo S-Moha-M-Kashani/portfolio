@@ -1,0 +1,12 @@
+{
+  "slug": "raglab-verdict",
+  "project": "raglab",
+  "path": "src/raglab/evaluation/leaderboard.py",
+  "lines": [
+    234,
+    253
+  ],
+  "language": "python",
+  "synced": "2026-09-17",
+  "code": "def verdict(found: Group) -> str:\n    \"\"\"The label of the winning row, 'tie' if the lead is inside the *combined*\n    error of the two rows, or 'unknown' if no error was measured.\"\"\"\n    if not _sample_recorded(found):\n        # Equal counts are not a shared sample: two runs of 24 may be different 24s.\n        return 'unknown'\n    ranked = [r for r in found.rows if r.get('ragas_decision') is not None]\n    if not ranked:\n        return 'unknown'\n    if len(ranked) == 1:\n        # One measured row cannot beat anything.\n        return 'unranked'\n    best, second = ranked[0], ranked[1]\n    errors = [best.get('ragas_decision_stderr'),\n              second.get('ragas_decision_stderr')]\n    if any(error is None for error in errors):\n        return 'unknown'\n    combined = (errors[0] ** 2 + errors[1] ** 2) ** 0.5\n    lead = best['ragas_decision'] - second['ragas_decision']\n    return best['label'] if lead > combined else 'tie'"
+}

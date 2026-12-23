@@ -1,0 +1,73 @@
+{# The panel behind a card. Everything that could be doubted lives here: the
+   scale of the thing, the numbers with their caveats, and the note that says
+   what may and may not be shown. #}
+<template id="detail-{{ project.slug }}">
+  <article class="detail">
+    <header class="detail-head">
+      <p class="eyebrow">{{ project.period }}</p>
+      <h3>{{ project.title }}</h3>
+      <p class="kicker">{{ project.kicker | rich }}</p>
+      <p class="detail-meta">
+        {% if project.is_linkable %}
+          <a class="btn btn-sm" href="{{ project.url }}" target="_blank" rel="noopener">
+            <svg><use href="#i-github"/></svg> Open the repository</a>
+        {% else %}
+          <span class="pill pill-private"><svg><use href="#i-lock"/></svg>
+            {{ 'employer code — described, never shared' if project.visibility.value == 'employer'
+               else 'private repository — available on request' }}</span>
+        {% endif %}
+        {% if project.scale %}<span class="mono scale">{{ project.scale }}</span>{% endif %}
+      </p>
+    </header>
+
+    <p>{{ project.summary | rich }}</p>
+    {% if project.problem %}
+      <dl class="pbr">
+        <dt>Problem</dt><dd>{{ project.problem | rich }}</dd>
+        <dt>Built</dt><dd>{{ project.built | rich }}</dd>
+        <dt>Result</dt><dd>{{ project.result | rich }}</dd>
+      </dl>
+    {% endif %}
+
+    {% for paragraph in project.body %}<p>{{ paragraph | rich }}</p>{% endfor %}
+
+    {% if project.highlights %}
+      <h4>What to notice</h4>
+      <ul class="bullets">
+        {% for item in project.highlights %}<li>{{ item | rich }}</li>{% endfor %}
+      </ul>
+    {% endif %}
+
+    {% if project.metrics %}
+      <h4>Numbers, with their limits</h4>
+      {% for metric in project.metrics %}
+        <div class="metric">
+          <p class="metric-claim">{{ metric.claim }}</p>
+          <p class="metric-outcome"><span class="arrow">→</span> {{ metric.outcome }}</p>
+          <p class="metric-caveat">{{ metric.caveat }}</p>
+        </div>
+      {% endfor %}
+    {% endif %}
+
+    {% if project.stack %}
+      <h4>Stack</h4>
+      <ul class="tags tags-stack">
+        {% for item in project.stack %}<li>{{ item }}</li>{% endfor %}
+      </ul>
+    {% endif %}
+
+    {% set shown = site.excerpts_for(project.slug) %}
+    {% if shown %}
+      <h4>From the source</h4>
+      {% for excerpt in shown %}
+        <button class="excerpt-link" type="button" data-excerpt="{{ excerpt.slug }}">
+          <svg><use href="#i-code"/></svg>
+          <span><strong>{{ excerpt.title }}</strong>
+          <span class="mono">{{ excerpt.location }}</span></span>
+        </button>
+      {% endfor %}
+    {% endif %}
+
+    {% if project.note %}<p class="note">{{ project.note | rich }}</p>{% endif %}
+  </article>
+</template>
