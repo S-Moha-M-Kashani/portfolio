@@ -177,7 +177,7 @@
     clearTimeout(hideTimer);
     popFor = link;
     const badge = ref.url
-      ? '<span class="ref-badge ref-badge-public">Public recommendation on LinkedIn</span>'
+      ? '<span class="ref-badge ref-badge-public">Public on LinkedIn</span>'
       : '<span class="ref-badge"><svg><use href="#i-lock"/></svg> Full letter available upon request</span>';
     pop.innerHTML =
       `<p class="pop-head"><span class="ref-num mono">${escapeHtml(link.dataset.ref)}</span>` +

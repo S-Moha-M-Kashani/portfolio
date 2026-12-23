@@ -77,6 +77,9 @@ DEGREES: tuple[Degree, ...] = (
 )
 
 HONORS: tuple[Honor, ...] = (
+    Honor('2026', 'Invited by Prof. Dr. Sven Seidenstricker to design and teach '
+                  '“Applied Data Science for Industrial Engineering” at DHBW Stuttgart '
+                  '[ref:8]'),
     Honor('2023, 2024', 'Invited talks at DHBW Lörrach (recorded) and DHBW Stuttgart '
                         'on customer analytics'),
     Honor('2019', 'Fellowship, House of Young Talents, University of Siegen — led to '
