@@ -1,0 +1,12 @@
+{
+  "slug": "raglab-judge-test",
+  "project": "raglab",
+  "path": "src/raglab/agents/extra_tools/tests/test_judgescreen.py",
+  "lines": [
+    1,
+    40
+  ],
+  "language": "python",
+  "synced": "2026-09-17",
+  "code": "\"\"\"Screening a judge before it is allowed to grade — a held-out task with\nknown answers, run before any judge is trusted with the leaderboard.\"\"\"\nimport re\n\nimport pytest\n\nfrom raglab.corpora import corpus_reading as corpus\nfrom raglab.rag_components.retrieval import farsi_text_normalizer as textnorm\nfrom raglab.agents.extra_tools import judgescreen\nfrom raglab.agents.extra_tools.judgescreen import Call, score\n\nfrom raglab.conftest import LAB_SETTINGS\n\n\n# --- screening a judge before it is allowed to grade ------------------------\n# A weak judge does not produce noisy rankings — it produces confident wrong\n# ones, so the judge is screened before it is trusted to grade anything.\n\n@pytest.fixture(scope='module')\ndef items(diary, ground_truth):\n    \"\"\"The one screen every test below reads, built once: `build_items` scans\n    the whole ground truth and its evidence to pair each answer with a\n    fabricated one, and every test in this section is about that *same*\n    six-pair screen, not a fresh one drawn per test.\"\"\"\n    date_label = corpus.date_label(\n        diary['corpus_dataset_metadata'].get('label_fields') or {})\n    return judgescreen.build_items(ground_truth, corpus.documents_by_id(diary),\n                                   date_label, pairs=6)\n\n\ndef test_the_screen_pairs_a_verified_answer_with_one_fabricated_number(items):\n    # this is a unit test\n    \"\"\"Built from the ground truth, not hand-authored: a supported claim is a\n    question's own verified answer, and its partner is that answer with one\n    numeral changed to one the context never states.\"\"\"\n    yes = [i for i in items if i.supported]\n    no = [i for i in items if not i.supported]\n    assert len(yes) == len(no) == 6, 'an unbalanced screen flatters a constant judge'\n    for supported, fabricated in zip(yes, no):\n        assert supported.question_id == fabricated.question_id"
+}

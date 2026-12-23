@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{ profile.name }} · Applied AI Engineer</title>
+  <meta name="description" content="{{ profile.headline }}. Retrieval, forecasting and evaluation systems — with the measurement layer built in." />
+  <meta property="og:title" content="{{ profile.name }} · Applied AI Engineer" />
+  <meta property="og:description" content="{{ profile.headline }}" />
+  <meta property="og:type" content="profile" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/code.css" />
+  <script>
+    /* Settle the theme before the first paint so there is no flash: a saved
+       choice if there is one, otherwise whatever the system prefers. With
+       JavaScript off the stylesheet's own default (dark) stands. */
+    try {
+      var saved = localStorage.getItem('theme');
+      document.documentElement.dataset.theme = saved ||
+        (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+    } catch (e) { document.documentElement.dataset.theme = 'dark'; }
+  </script>
+</head>
+<body>
+{% include 'partials/icons.html.j2' %}
+
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<nav class="nav">
+  <div class="wrap nav-wrap">
+    <a class="brand" href="#top"><span class="dot"></span>{{ profile.name }}</a>
+    <ul class="nav-links">
+      {% for id, label, _heading in site.chapters %}
+        <li><a href="#{{ id }}">{{ label }}</a></li>
+      {% endfor %}
+      <li><button class="kbd-btn" id="palette-btn" type="button" aria-label="Open the command palette"><kbd>⌘</kbd><kbd>K</kbd></button></li>
+      <li><button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch theme"><svg><use href="#i-sun"/></svg></button></li>
+    </ul>
+  </div>
+</nav>
+
+<nav class="dots" id="dots" aria-label="Chapters"></nav>
+
+<header class="hero chapter" id="top" data-chapter="Prologue">
+  <canvas class="sky" id="sky" aria-hidden="true"></canvas>
+  <div class="wrap hero-wrap">
+    <p class="eyebrow"><span class="live"></span> <span id="local-time">—</span> · {{ profile.location.split('—')[0] | trim }}</p>
+    <h1>{{ profile.name }}<span class="credential">{{ profile.credential }}</span></h1>
+    <p class="tagline">I am <span class="type" id="typewriter"
+         data-roles="{{ profile.roles | join('|') }}"></span><span class="caret"></span></p>
+    <p class="lede">{{ profile.intro[0] }}</p>
+    <div class="hero-actions">
+      {% for link in profile.links %}
+        <a class="btn {{ 'btn-primary' if loop.first }}" href="{{ link.url }}" target="_blank" rel="noopener">
+          <svg><use href="#i-{{ link.icon }}"/></svg> {{ link.label }}</a>
+      {% endfor %}
+      <a class="btn" href="mailto:{{ profile.email }}"><svg><use href="#i-mail"/></svg> Email</a>
+    </div>
+    <div class="stats">
+      {% for stat in profile.stats %}
+        <div class="stat">
+          <div class="value" data-count="{{ stat.value }}">{{ stat.value }}</div>
+          <div class="label">{{ stat.label }}</div>
+          <div class="note">{{ stat.note }}</div>
+        </div>
+      {% endfor %}
+    </div>
+    <p class="availability"><strong>Availability</strong> · {{ profile.availability }} · {{ profile.languages }}</p>
+  </div>
+  <a class="scroll-cue" href="#person" aria-label="Start reading"><span></span></a>
+</header>
+
+<main>
+
+  {# ------------------------------------------------------------ person -- #}
+  <section class="chapter" id="person" data-chapter="Who I am">
+    <div class="wrap">
+      <p class="eyebrow reveal">Chapter 01</p>
+      <div class="section-head reveal">
+        <h2>{{ site.chapters[0][2] }}</h2>
+        <p>The so-what first, then four habits. The rest of the page is evidence.</p>
+      </div>
+      <div class="prose reveal">
+        {% for paragraph in profile.intro[1:] %}<p>{{ paragraph | rich }}</p>{% endfor %}
+      </div>
+      <div class="traits">
+        {% for title, body in profile.traits %}
+          <div class="trait reveal">
+            <h3>{{ title }}</h3>
+            <p>{{ body | rich }}</p>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  {# ----------------------------------------------------------- journey -- #}
+  <section class="chapter" id="journey" data-chapter="Journey">
+    <div class="wrap">
+      <p class="eyebrow reveal">Chapter 02</p>
+      <div class="section-head reveal">
+        <h2>{{ site.chapters[1][2] }}</h2>
+        <p>Newest first, and the result before the method. Numbers in brackets are
+           references — hover over them to read what the person wrote.</p>
+      </div>
+      <ol class="timeline">
+        {% for milestone in site.milestones %}
+          <li class="milestone reveal" data-kind="{{ milestone.kind }}">
+            <div class="when mono">{{ milestone.period }}</div>
+            <div class="what">
+              <h3>{{ milestone.title }}</h3>
+              <p class="place">{{ milestone.place }}</p>
+              <p>{{ milestone.body | rich }}</p>
+              {% if milestone.wins %}
+                <ul class="wins">
+                  {% for label, how in milestone.wins %}
+                    <li><strong>{{ label | rich }}</strong> — {{ how | rich }}</li>
+                  {% endfor %}
+                </ul>
+              {% endif %}
+              <ul class="tags">{% for tag in milestone.tags %}<li>{{ tag }}</li>{% endfor %}</ul>
+            </div>
+          </li>
+        {% endfor %}
+      </ol>
+    </div>
+  </section>
+
+  {# --------------------------------------------------------- education -- #}
+  <section class="chapter" id="education" data-chapter="Education">
+    <div class="wrap">
+      <p class="eyebrow reveal">Chapter 03</p>
+      <div class="section-head reveal">
+        <h2>{{ site.chapters[2][2] }}</h2>
+        <p>Three degrees in three countries, each finished with a distinction, and a
+           certificate in AI engineering on top.</p>
+      </div>
+      <div class="degrees">
+        {% for degree in site.degrees %}
+          <article class="degree reveal">
+            <header class="degree-head">
+              <span class="mono when">{{ degree.period }}</span>
+              <span class="grade"><svg><use href="#i-award"/></svg> {{ degree.grade }}</span>
+            </header>
+            <h3>{{ degree.title }}</h3>
+            <p class="place">{{ degree.place }}</p>
+            <p class="degree-body">{{ degree.body | rich }}</p>
+            {% if degree.distinctions %}
+              <ul class="distinctions">
+                {% for item in degree.distinctions %}<li>{{ item | rich }}</li>{% endfor %}
+              </ul>
+            {% endif %}
+            {% for link in degree.links %}
+              <a class="btn btn-sm" href="{{ link.url }}" target="_blank" rel="noopener">
+                <svg><use href="#i-{{ link.icon }}"/></svg> {{ link.label }}</a>
+            {% endfor %}
+          </article>
+        {% endfor %}
+      </div>
+      <h3 class="sub reveal">Honours and awards</h3>
+      <ol class="honors reveal">
+        {% for honor in site.honors %}
+          <li><span class="mono year">{{ honor.year }}</span><span>{{ honor.text | rich }}</span></li>
+        {% endfor %}
+      </ol>
+    </div>
+  </section>
+
+  {# --------------------------------------------------------------- lab -- #}
+  <section class="chapter" id="lab" data-chapter="The lab">
+    <div class="wrap">
+      <p class="eyebrow reveal">Chapter 04</p>
+      <div class="section-head reveal">
+        <h2>{{ site.chapters[3][2] }}</h2>
+        <p>Every project started from a problem I ran into myself. Three are public;
+           the private ones can be shown on request, and some are quoted as code
+           further down. Click a card for the evidence.</p>
+      </div>
+      <div class="filters reveal" data-filters="lab" role="group" aria-label="Filter by topic"></div>
+      <div class="grid" data-grid="lab">
+        {% for project in site.by_chapter('lab') %}
+          {% include 'partials/project_card.html.j2' %}
+        {% endfor %}
+      </div>
+      {% if site.also %}<p class="note also reveal">{{ site.also | rich }}</p>{% endif %}
+    </div>
+  </section>
+
+  {# -------------------------------------------------------- production -- #}
+  <section class="chapter" id="production" data-chapter="In production">
+    <div class="wrap">
+      <p class="eyebrow reveal">Chapter 05</p>
+      <div class="section-head reveal">
+        <h2>{{ site.chapters[4][2] }}</h2>
+        <p>Four and a half years as the only data scientist at a German manufacturer.
+           This code belongs to the employer, so it is described here and never quoted —
+           the architecture and the method are mine to explain, the source is not mine to share.</p>
+      </div>
+      <div class="filters reveal" data-filters="production" role="group" aria-label="Filter by topic"></div>
+      <div class="grid" data-grid="production">
+        {% for project in site.by_chapter('production') %}
+          {% include 'partials/project_card.html.j2' %}
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  {# -------------------------------------------------------------- code -- #}
+  <section class="chapter" id="code" data-chapter="Code">
+    <div class="wrap">
+      <p class="eyebrow reveal">Chapter 06</p>
+      <div class="section-head reveal">
+        <h2>{{ site.chapters[5][2] }}</h2>
+        <p>Most of my 2026 work is in private repositories. Rather than ask you to take
+           that on trust, the build copies a handful of real files out of them — line
+           range and all — past a redaction scan that stops the build if it finds a key,
+           an internal host or a customer name.</p>
+      </div>
+      <div class="excerpts">
+        {% for excerpt in site.excerpts %}
+          <article class="excerpt reveal" id="excerpt-{{ excerpt.slug }}">
+            <header class="excerpt-head">
+              <div>
+                <h3>{{ excerpt.title }}</h3>
+                <p class="mono path">{{ excerpt.project }} · {{ excerpt.location }}</p>
+              </div>
+              <span class="pill {{ 'pill-public' if excerpt.visibility.value == 'public' else 'pill-private' }}">
+                <svg><use href="#i-{{ 'github' if excerpt.visibility.value == 'public' else 'lock' }}"/></svg>
+                {{ excerpt.visibility.value }}</span>
+            </header>
+            <p class="why">{{ excerpt.why | rich }}</p>
+            <pre class="code-body"><code data-lang="{{ excerpt.language }}">{{ excerpt | highlight }}</code></pre>
+          </article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  {# ------------------------------------------------------------- craft -- #}
+  <section class="chapter" id="craft" data-chapter="Craft">
+    <div class="wrap">
+      <p class="eyebrow reveal">Chapter 07</p>
+      <div class="section-head reveal">
+        <h2>{{ site.chapters[6][2] }}</h2>
+        <p>The last group is on purpose. A skills list with no edges is a skills list
+           nobody can calibrate.</p>
+      </div>
+      <div class="skills">
+        {% for group in site.skills %}
+          <div class="skill-group reveal {{ 'skill-edges' if loop.last }}">
+            <h3>{{ group.title }}</h3>
+            <ul>{% for item in group.items %}<li>{{ item }}</li>{% endfor %}</ul>
+            {% if group.note %}<p class="note">{{ group.note }}</p>{% endif %}
+          </div>
+        {% endfor %}
+      </div>
+      <h3 class="sub reveal">Selected publications and talks</h3>
+      <ul class="pubs">
+        {% for publication in site.publications %}
+          <li class="reveal">
+            <span class="mono year">{{ publication.year }}</span>
+            <span>
+              {% if publication.url %}
+                <a href="{{ publication.url }}" target="_blank" rel="noopener">{{ publication.title }}</a>
+              {% else %}{{ publication.title }}{% endif %}
+              <em>{{ publication.venue }}</em>
+              {% if publication.note %}<span class="note">{{ publication.note }}</span>{% endif %}
+            </span>
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </section>
+
+  {# -------------------------------------------------------- references -- #}
+  <section class="chapter" id="references" data-chapter="References">
+    <div class="wrap">
+      <p class="eyebrow reveal">Chapter 08</p>
+      <div class="section-head reveal">
+        <h2>{{ site.chapters[7][2] }}</h2>
+        <p>The numbers in brackets throughout the page point here. Quotes are word for
+           word; the letters themselves are not published, and each one is available
+           on request.</p>
+      </div>
+      <ol class="references">
+        {% for reference in site.references %}
+          <li class="reference reveal" id="ref-{{ reference.num }}">
+            <span class="ref-num mono">{{ reference.num }}</span>
+            <div class="ref-main">
+              <h3>{{ reference.who }}</h3>
+              <p class="place">{{ reference.role }}</p>
+              <p class="mono ref-kind">{{ reference.kind }} · {{ reference.date }}</p>
+              <ul class="ref-quotes">
+                {% for quote in reference.quotes %}<li>{{ quote }}</li>{% endfor %}
+              </ul>
+              {% if reference.note %}<p class="note">{{ reference.note }}</p>{% endif %}
+            </div>
+            {% if reference.url %}
+              <a class="ref-badge ref-badge-public" href="{{ reference.url }}" target="_blank" rel="noopener">
+                <svg><use href="#i-linkedin"/></svg> Read it on LinkedIn</a>
+            {% else %}
+              <a class="ref-badge" href="mailto:{{ profile.email }}?subject={{ ('Request: ' ~ reference.kind ~ ' — ' ~ reference.who) | urlencode }}"
+                 title="Ask for the full letter by email">
+                <svg><use href="#i-lock"/></svg> Full letter available upon request</a>
+            {% endif %}
+          </li>
+        {% endfor %}
+      </ol>
+    </div>
+  </section>
+
+  {# ----------------------------------------------------------- contact -- #}
+  <section class="chapter contact" id="contact" data-chapter="Epilogue">
+    <div class="wrap">
+      <p class="eyebrow reveal">Epilogue</p>
+      <div class="section-head reveal">
+        <h2>{{ site.chapters[8][2] }}</h2>
+        <p>Looking for applied AI, solution-engineering and data-science work in
+           Switzerland and Germany — the kind where somebody has to prove the system works.</p>
+      </div>
+      <div class="cards reveal">
+        <a class="contact-card" href="mailto:{{ profile.email }}">
+          <svg><use href="#i-mail"/></svg><span><small>Email</small>{{ profile.email }}</span></a>
+        <a class="contact-card" href="https://www.linkedin.com/in/moha-kashani" target="_blank" rel="noopener">
+          <svg><use href="#i-linkedin"/></svg><span><small>LinkedIn</small>moha-kashani</span></a>
+        <a class="contact-card" href="https://github.com/S-Moha-M-Kashani" target="_blank" rel="noopener">
+          <svg><use href="#i-github"/></svg><span><small>GitHub</small>S-Moha-M-Kashani
+          {% if github.profile.public_repos %}<em class="mono">{{ github.profile.public_repos }} public repos</em>{% endif %}</span></a>
+        <span class="contact-card">
+          <svg><use href="#i-pin"/></svg><span><small>Where</small>{{ profile.location }}</span></span>
+      </div>
+      <p class="availability reveal"><strong>Availability</strong> · {{ profile.availability }}</p>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap site-foot">
+  <span>{{ profile.name }} · {{ profile.credential }}</span>
+  <span class="mono">Built {{ built }} from Python — {{ site.projects | length }} projects, {{ site.excerpts | length }} excerpts</span>
+  {% if github.fetched %}<span class="mono">GitHub data {{ github.fetched[:10] }}</span>{% endif %}
+</footer>
+
+<dialog class="panel" id="panel">
+  <div class="panel-head">
+    <strong id="panel-title">Project</strong>
+    <button class="btn btn-sm" type="button" id="panel-close">Close</button>
+  </div>
+  <div class="panel-body" id="panel-body"></div>
+</dialog>
+
+<dialog class="palette" id="palette">
+  <input id="palette-input" type="text" autocomplete="off" spellcheck="false"
+         placeholder="Jump to a chapter, open a project, switch the theme…" />
+  <ul id="palette-list" role="listbox"></ul>
+  <div class="palette-foot"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></div>
+</dialog>
+
+{% for project in site.projects %}
+  {% include 'partials/project_detail.html.j2' %}
+{% endfor %}
+
+<div class="ref-pop" id="ref-pop" role="tooltip" hidden></div>
+<script id="reference-data" type="application/json">{{ reference_json | safe }}</script>
+<script id="excerpt-data" type="application/json">{{ excerpt_json | safe }}</script>
+<script src="js/app.js"></script>
+</body>
+</html>
