@@ -543,16 +543,23 @@ PROJECTS: tuple[Project, ...] = (
     ),
     Project(
         slug='segmentation',
-        title='Customer segmentation & early warning',
-        kicker='Credited by sales leadership with a significant contribution to sales.',
-        summary='LRFM segmentation crossed with a per-customer forecast, so a segment '
-                'carries a direction of travel — plus an early-warning view on top.',
-        problem='Sales saw who a customer had been, not who was about to fade away.',
-        built='A 13-step production pipeline (KuClu) with the cluster count chosen by '
-              'silhouette score, and an early-warning system that types customers as '
-              'lost, new, loyal or potential per product.',
-        result='Customer data “with the push of a button” and prediction scenarios that '
-               'raised sales productivity “impressively” [ref:1]; written up as a paper.',
+        title='Customer analysis',
+        kicker='From every manager an island to one shared, data-driven view of the customer.',
+        summary='A suite of dashboards for regional and key account managers, started '
+                'on my own initiative: early warning, life cycles, clustering, and new '
+                'value and loyalty measures.',
+        problem='Every manager worked as an island. Visit preparation took hours, and '
+                'knowledge about customers was neither shared nor written down.',
+        built='On my own initiative, a customer analysis in Power BI with Python, '
+              'database management and machine learning behind it: early warning, life '
+              'cycles, clustering, and new value and loyalty measures, combined with '
+              'the managers’ own way of thinking. 20 managers gave feedback, and 4 '
+              'champions tested every version.',
+        result='One shared, data-driven view: similar customers are visible, managers '
+               'team up, and sales and marketing strategy is set in the open. '
+               'Most-viewed of 14 sales reports (29% of all views; 38 colleagues). '
+               'Visit preparation takes 5–10 minutes instead of hours. Credited by '
+               'sales leadership with a significant contribution to sales [ref:1].',
         chapter='production',
         visibility=Visibility.EMPLOYER,
         period='allsafe · 2022 — 2026',
@@ -567,7 +574,7 @@ PROJECTS: tuple[Project, ...] = (
             'models, LRFM with time-series forecasts [ref:2].',
         ),
         metrics=(
-            Metric('Segmentation and churn early warning, built from scratch',
+            Metric('Customer analysis, built from scratch',
                    'credited by sales leadership with a significant contribution to sales',
                    'Deliberately qualitative. A percentage figure circulated internally '
                    'that I could not substantiate to my own standard, so it is not here.'),
