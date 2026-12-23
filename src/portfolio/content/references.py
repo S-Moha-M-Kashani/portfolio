@@ -153,6 +153,23 @@ REFERENCES: tuple[Reference, ...] = (
             'induction furnace’ … with impeccable dexterity”; “well-loved by his peers”.',
         ),
     ),
+    Reference(
+        num=8,
+        who='Prof. Dr. Sven Seidenstricker',
+        role='Professor, International Technical Sales, DHBW Stuttgart',
+        kind='Public LinkedIn comment',
+        date='04.2026',
+        quote='“Your contribution to educating our students in the International '
+              'Technical Sales program at DHBW Stuttgart is invaluable.”',
+        quotes=(
+            '“I truly appreciate your commitment and impact.”',
+            '“Your contribution to educating our students in the International '
+            'Technical Sales program at DHBW Stuttgart is invaluable.”',
+            '“You’re equipping them with critical data-driven skills and pushing them '
+            'significantly forward.”',
+        ),
+        url='https://www.linkedin.com/feed/update/urn:li:activity:7452298722090213376/',
+    ),
 )
 
 BY_NUMBER = {reference.num: reference for reference in REFERENCES}

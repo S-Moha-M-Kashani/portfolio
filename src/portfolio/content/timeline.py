@@ -36,7 +36,7 @@ MILESTONES: tuple[Milestone, ...] = (
         tags=('teaching', 'forecasting', 'LLMs'),
         wins=(
             ('50+ hours, two cohorts, 55+ students', 'a course I designed from '
-             'scratch, with practice and final exams in English and German'),
+             'scratch, with practice and final exams in English and German [ref:8]'),
         ),
     ),
     Milestone(
