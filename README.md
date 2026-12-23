@@ -37,7 +37,7 @@ big-tech CV is: result first, then how.
 | In production | Twelve systems from allsafe, described without any source code |
 | Code | Real excerpts from the private repositories, with the file and line range they came from |
 | Craft | Skills, publications, talks, and a group titled "Where my edges are" |
-| References | Eight recommendations, quoted word for word; letters are available on request |
+| References | Eight recommendations and the students’ feedback, quoted word for word; letters are available on request |
 
 Citations such as `[ref:1,3]` in the content render as `[ref. 1, 3]`; hovering
 one shows who said it and whether the full letter is available on request or
