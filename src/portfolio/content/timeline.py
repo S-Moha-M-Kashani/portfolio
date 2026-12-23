@@ -37,6 +37,12 @@ MILESTONES: tuple[Milestone, ...] = (
         wins=(
             ('50+ hours, two cohorts, 55+ students', 'a course I designed from '
              'scratch, with practice and final exams in English and German [ref:8]'),
+            ('“The first time in my studies that I really learned how to think”',
+             'the feedback of one student; the class named “ask the right questions” '
+             'and “structured thinking” as what they take with them [ref:9]'),
+            ('300 open offers, time for 30 calls',
+             'the case the course kept returning to: a written rule (value × chance '
+             'to win), tested in euros against the old way, then improved step by step'),
         ),
     ),
     Milestone(

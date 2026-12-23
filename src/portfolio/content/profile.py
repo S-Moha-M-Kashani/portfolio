@@ -52,7 +52,9 @@ PROFILE = Profile(
         ('Hard problems and teaching',
          'Two things make me lose track of time: an ambiguous problem that has not '
          'yielded yet, and explaining a hard thing until the room gets it. I teach '
-         'data science at DHBW Stuttgart and train company teams on RAG.'),
+         'data science at DHBW Stuttgart as a way of thinking — break the problem '
+         'down, test the gut feeling with data, tie every result to a decision — '
+         'and train company teams on RAG.'),
         ('Connecting people',
          'I founded three communities — in Siegen, in Berlin and for professionals '
          'around Lake Constance — which taught me to see what people are good at '
