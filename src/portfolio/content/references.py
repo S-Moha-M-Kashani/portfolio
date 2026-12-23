@@ -170,6 +170,22 @@ REFERENCES: tuple[Reference, ...] = (
         ),
         url='https://www.linkedin.com/feed/update/urn:li:activity:7452298722090213376/',
     ),
+    Reference(
+        num=9,
+        who='My students, cohorts IV1 and IV2',
+        role='Industrial engineering (sales focus), DHBW Stuttgart',
+        kind='End-of-course feedback, shared in a public LinkedIn post',
+        date='11.2026',
+        quote='“The first time in my studies that I really learned how to think.”',
+        quotes=(
+            '“The first time in my studies that I really learned how to think.”',
+            'Asked what they would take with them: “Ask the right questions.” · '
+            '“Structured thinking.” · “Preparing data is the biggest key.” · '
+            '“GenAI is not always the best choice.”',
+        ),
+        url='https://www.linkedin.com/feed/update/urn:li:activity:7532722640093036544/',
+        note='Answers given in the last class; quoted from my own post.',
+    ),
 )
 
 BY_NUMBER = {reference.num: reference for reference in REFERENCES}
