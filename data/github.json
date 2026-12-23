@@ -1,0 +1,34 @@
+{
+  "user": "S-Moha-M-Kashani",
+  "fetched": "2026-12-23T01:02:52+00:00",
+  "profile": {
+    "avatar": "https://avatars.githubusercontent.com/u/83539887?v=4",
+    "public_repos": 6,
+    "followers": 1,
+    "name": "Moha Kashani"
+  },
+  "repos": {
+    "lodestar": {
+      "stars": 0,
+      "forks": 0,
+      "language": "Python",
+      "pushed": "2026-11-24",
+      "description": "A local-first life board for questions, tasks, ideas, dreams and habits \u2014 with an optional AI assistant that proposes and never acts alone. Node + SQLite, no build step."
+    },
+    "prompt-workbench": {
+      "stars": 0,
+      "forks": 0,
+      "language": "Python",
+      "pushed": "2026-09-08",
+      "description": "A Streamlit workspace for arriving at a prompt configuration you can defend: one round of an LLM call, swept across frameworks, variants and models."
+    },
+    "forecast-evaluation-field-guide": {
+      "stars": 0,
+      "forks": 0,
+      "language": "Jupyter Notebook",
+      "pushed": "2026-12-19",
+      "description": "A field guide to evaluating forecasts: from error scores to business decisions"
+    }
+  },
+  "errors": []
+}

@@ -1,0 +1,12 @@
+{
+  "slug": "lodestar-adr",
+  "project": "lodestar",
+  "path": "docs/decisions/2026-07-29-agent-card-confirmation-gate-design.md",
+  "lines": [
+    1,
+    14
+  ],
+  "language": "markdown",
+  "synced": "2026-09-17",
+  "code": "# Agent card confirmation gate — design\n\nDate: 2026-07-29\nStatus: approved by user (brainstorming session)\n\n## Goal\n\nA card the Assistant invents should not become part of the board until the user\nsays so. Today it already is: the brain's `create_question` writes straight\nthrough `PUT /api/state` into SQLite and the browser merely adopts the result\n(`app.js`, `adoptServerBoard`), so an agent-created card is durable before the\nuser has read it. This adds a proposal state and an approve/reject step, and\nmoves the backup from creation time to confirmation time."
+}
