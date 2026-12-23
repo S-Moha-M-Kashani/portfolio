@@ -24,6 +24,7 @@ FORBIDDEN: tuple[tuple[str, str], ...] = (
                                   'the segmentation claim stays qualitative'),
     (r'1\s*[-–]\s*3\s*%\s*(turnover|Umsatz)', 'same contested turnover metric'),
     (r'shinrainet', 'not Moha’s work; never claimed'),
+    (r'olympiad[^.]{0,80}finalist|finalist[^.]{0,80}olympiad', 'passed the first Olympiad round only; never a finalist'),
     (r'(based|living|resident)\s+in\s+Switzerland', 'Baden is a postbox, not a residence'),
     (r'@intellimenta\.com', 'role address, never published'),
     (r'lehre\.dhbw-stuttgart\.de', 'teaching address, never published'),

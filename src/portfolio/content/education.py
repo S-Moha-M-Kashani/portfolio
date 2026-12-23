@@ -88,6 +88,6 @@ HONORS: tuple[Honor, ...] = (
     Honor('2008', 'Two research awards at Iran University of Science and Technology'),
     Honor('2003', 'Top 1% in Iran’s national university entrance exam (rank 2,705 of '
                   'about 500,000); full-tuition scholarship'),
-    Honor('2001', 'Finalist, nationwide high-school Olympiad in mathematics and '
-                  'computer science'),
+    Honor('2001', 'Qualified for the second round of Iran’s national Olympiads in '
+                  'mathematics and computer science (passed the nationwide first round)'),
 )
